@@ -208,3 +208,22 @@ img{max-width:100%}
 .legal p,.legal li{color:#2A314C}
 .legal dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0}
 .legal dt{font-weight:600}.legal dd{margin:0}
+
+/* aanvraagformulier */
+.request{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.request-intro{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.rform{flex:1 1 560px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding:28px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+@media (max-width:640px){.rform{grid-template-columns:minmax(0,1fr);padding:20px}}
+.rform .field{display:flex;flex-direction:column;gap:6px}
+.rform .field-wide{grid-column:1/-1}
+.rform label{font-size:14px;font-weight:600}
+.rform input,.rform select,.rform textarea{font:400 16px "Inter",sans-serif;color:var(--ink);background:#fff;border:1px solid #C5CAD6;border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+.rform textarea{resize:vertical;min-height:110px}
+.rform input:focus,.rform select:focus,.rform textarea:focus{outline:2px solid var(--teal-d);outline-offset:1px;border-color:var(--teal-d)}
+.rform .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.rform .consent input{width:18px;height:18px;min-height:0;margin-top:2px;flex:0 0 auto}
+.rform button[disabled]{opacity:.5;cursor:not-allowed}
+.rform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{margin:0;font-size:15px}
+.form-status.ok{color:#0B6B4F;font-weight:600}
+.form-status.err{color:#B03A22;font-weight:600}

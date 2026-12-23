@@ -29,7 +29,7 @@
 </nav>
 <div class="head-cta">
 <a class="btn btn-sm btn-plain" href="https://relosa.elmosa.be/auth/login">Inloggen</a>
-<a class="btn btn-sm btn-dark" href="#" data-mail="subject=Proefperiode%20Relosa&amp;body=Organisatie%3A%0D%0AAantal%20vennootschappen%20(BV%27s)%3A%0D%0AWelke%20AI-assistent%20gebruiken%20jullie%3F%0D%0A">Start proefperiode</a>
+<a class="btn btn-sm btn-dark" href="?aanvraag=proefperiode#aanvraag" data-aanvraag="proefperiode">Start proefperiode</a>
 </div>
 </div>
 </header>
@@ -42,8 +42,8 @@
 <h1>Vraag je AI naar de cijfers van al je vennootschappen.</h1>
 <p class="lead">Relosa koppelt Exact Online, Odoo en je andere bedrijfssystemen aan je AI-assistent: over alle BV's heen, met de rechten en controle die een groep nodig heeft.</p>
 <div class="row" style="gap:12px">
-<a class="btn btn-teal" href="#" data-mail="subject=Proefperiode%20Relosa&amp;body=Organisatie%3A%0D%0AAantal%20vennootschappen%20(BV%27s)%3A%0D%0AWelke%20AI-assistent%20gebruiken%20jullie%3F%0D%0A">Start 14 dagen gratis</a>
-<a class="btn btn-ghost" href="#" data-mail="subject=Demo%20Relosa&amp;body=Organisatie%3A%0D%0AAantal%20vennootschappen%3A%0D%0AVoorkeur%20voor%20datum%20en%20tijd%3A%0D%0A">Plan een demo</a>
+<a class="btn btn-teal" href="?aanvraag=proefperiode#aanvraag" data-aanvraag="proefperiode">Start 14 dagen gratis</a>
+<a class="btn btn-ghost" href="?aanvraag=demo#aanvraag" data-aanvraag="demo">Plan een demo</a>
 </div>
 <div class="works">
 <span class="muted" style="font-size:14px">Werkt met</span>
@@ -139,7 +139,7 @@
 <span class="label">Op de roadmap</span>
 <div class="pills"><span class="pill">Nedap ONS</span><span class="pill">Loket</span><span class="pill">Jouw systeem, op maat</span></div>
 </div>
-<a href="#" data-mail="subject=Connector-wens%20voor%20Relosa" style="font-weight:600">Laat weten welke connector je nodig hebt →</a>
+<a href="?aanvraag=connector#aanvraag" data-aanvraag="connector" style="font-weight:600">Laat weten welke connector je nodig hebt →</a>
 </section>
 
 <section id="beveiliging" class="dark">
@@ -147,7 +147,7 @@
 <div class="intro">
 <h2 class="h2">Jouw cijfers, jouw regels</h2>
 <p>Relosa is gebouwd voor organisaties waar niet iedereen alles mag zien, en waar geen AI zomaar iets mag boeken.</p>
-<a href="#" data-mail="subject=Beveiligingsinformatie%20Relosa" style="font-weight:600">Vraag ons beveiligingsdossier op →</a>
+<a href="?aanvraag=beveiliging#aanvraag" data-aanvraag="beveiliging" style="font-weight:600">Vraag ons beveiligingsdossier op →</a>
 </div>
 <ul class="sec-grid">
 <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Rechten per gebruiker en per BV</li>
@@ -174,12 +174,68 @@
 </div>
 </section>
 
+<section id="aanvraag" class="section-white">
+<div class="wrap section request">
+<div class="request-intro">
+<h2 class="h2">Start je proefperiode of plan een demo</h2>
+<p class="muted" style="font-size:17px">Laat je gegevens achter. We nemen binnen één werkdag contact op om je organisatie aan te maken of een moment voor de demo te kiezen.</p>
+<ul class="ticks">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>14 dagen gratis, zonder betaalgegevens</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Hulp bij het koppelen van Exact Online, Odoo of Nmbrs</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Relosa draait altijd in Europa</li>
+</ul>
+</div>
+<form id="request-form" class="rform" action="https://api.web3forms.com/submit" method="POST" data-sending="Bezig met versturen…" data-success="Bedankt! We nemen binnen één werkdag contact met je op." data-error="Je aanvraag kon niet verstuurd worden. Probeer het later opnieuw.">
+<input type="hidden" name="access_key" value="84b85dd7-c317-4541-81a7-eb0466a2aadb">
+<input type="hidden" name="subject" value="Nieuwe aanvraag via de Relosa-website">
+<input type="hidden" name="from_name" value="Website Relosa">
+<div class="field"><label for="r-type">Wat wil je? *</label>
+<select id="r-type" name="aanvraag" required>
+<option value="Proefperiode van 14 dagen">Proefperiode van 14 dagen</option>
+<option value="Demo">Een demo</option>
+<option value="Gesprek over Holding">Gesprek over het Holding-pakket</option>
+<option value="Partnerformule">Partnerformule (interim, kantoor)</option>
+<option value="Enterprise">Enterprise</option>
+<option value="Connector-wens">Een connector die ik nodig heb</option>
+<option value="Beveiligingsdossier">Het beveiligingsdossier</option>
+<option value="Andere vraag">Een andere vraag</option>
+</select></div>
+<div class="field"><label for="r-plan">Pakket</label>
+<select id="r-plan" name="pakket">
+<option value="Weet ik nog niet">Weet ik nog niet</option>
+<option value="Start">Start</option>
+<option value="Groep">Groep</option>
+<option value="Holding">Holding</option>
+<option value="Partner">Partner</option>
+<option value="Enterprise">Enterprise</option>
+</select></div>
+<div class="field"><label for="r-name">Naam *</label><input id="r-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="r-org">Organisatie *</label><input id="r-org" name="organisatie" type="text" autocomplete="organization" required></div>
+<div class="field"><label for="r-email">E-mailadres *</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="r-phone">Telefoon</label><input id="r-phone" name="telefoon" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="r-bv">Aantal vennootschappen (BV's)</label><input id="r-bv" name="aantal_bvs" type="number" min="1" inputmode="numeric"></div>
+<div class="field"><label for="r-ai">Welke AI-assistent gebruiken jullie?</label>
+<select id="r-ai" name="ai_assistent">
+<option value="Nog niet beslist">Nog niet beslist</option>
+<option value="Claude">Claude</option>
+<option value="ChatGPT">ChatGPT</option>
+<option value="Microsoft Copilot">Microsoft Copilot</option>
+</select></div>
+<div class="field field-wide"><label for="r-msg">Toelichting</label><textarea id="r-msg" name="message" rows="4" placeholder="Bijvoorbeeld welke systemen je wil koppelen, of wanneer een demo past."></textarea></div>
+<div class="hp" aria-hidden="true"><label for="r-botcheck">Laat dit veld leeg.</label><input id="r-botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<label class="consent field-wide"><input type="checkbox" name="toestemming" value="ja" required><span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="juridisch.html#privacy">privacyverklaring</a>.</span></label>
+<div class="field-wide"><button class="btn btn-teal" type="submit">Verstuur aanvraag</button></div>
+<p class="form-status field-wide" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
 <section class="band">
 <div class="wrap">
 <h2>Klaar om je groepscijfers gewoon te vragen?</h2>
 <div class="row" style="gap:12px">
-<a class="btn btn-white" href="#" data-mail="subject=Proefperiode%20Relosa&amp;body=Organisatie%3A%0D%0AAantal%20vennootschappen%20(BV%27s)%3A%0D%0AWelke%20AI-assistent%20gebruiken%20jullie%3F%0D%0A">Start 14 dagen gratis</a>
-<a class="btn btn-outline-light" href="#" data-mail="subject=Demo%20Relosa&amp;body=Organisatie%3A%0D%0AAantal%20vennootschappen%3A%0D%0AVoorkeur%20voor%20datum%20en%20tijd%3A%0D%0A">Plan een demo</a>
+<a class="btn btn-white" href="?aanvraag=proefperiode#aanvraag" data-aanvraag="proefperiode">Start 14 dagen gratis</a>
+<a class="btn btn-outline-light" href="?aanvraag=demo#aanvraag" data-aanvraag="demo">Plan een demo</a>
 </div>
 </div>
 </section>
@@ -200,5 +256,6 @@
 </div>
 </footer>
 <script src="assets/mail.js" defer></script>
+<script src="assets/form.js" defer></script>
 </body>
 </html>
